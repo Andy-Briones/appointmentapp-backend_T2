@@ -23,4 +23,8 @@ public class prescription_product {
     @ManyToOne
     @JoinColumn(name = "id_product", nullable = false, foreignKey = @ForeignKey(name = "FK_prescriptionproduct_product"))
     private product product;
+
+    @ManyToOne
+    @JoinColumn(name = "id_prescription", nullable = false, foreignKey = @ForeignKey(name = "FK_prescriptionproduct_prescription"))
+    private prescription prescription;
 }

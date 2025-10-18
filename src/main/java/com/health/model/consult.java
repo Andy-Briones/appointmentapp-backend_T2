@@ -7,6 +7,7 @@ import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
 import java.util.Date;
+import java.util.List;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -34,6 +35,13 @@ public class consult {
     private Patient patient;
 
     @ManyToOne
-    @JoinColumn(name = "id_user", nullable = false, foreignKey = @ForeignKey(name = "FK_consult_"))
-    private laboratory laboratory;
+    @JoinColumn(name = "id_user", nullable = false, foreignKey = @ForeignKey(name = "FK_consult_user"))
+    private user user;
+
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(name = "consult_exam",
+            joinColumns = @JoinColumn(name = "id_consult", referencedColumnName = "id_consult"),
+            inverseJoinColumns = @JoinColumn(name = "idExam", referencedColumnName = "idExam")
+    )
+    private List<Exam> exams;
 }
