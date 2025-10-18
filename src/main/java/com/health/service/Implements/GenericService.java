@@ -1,0 +1,44 @@
+package com.health.service.Implements;
+
+import com.health.exception.ModelNotFoundException;
+import com.health.repository.IGenericRepository;
+import com.health.service.IGenericService;
+import org.yaml.snakeyaml.events.Event;
+
+import java.util.List;
+
+public abstract class GenericService<T, ID> implements IGenericService<T, ID> {
+
+    protected abstract IGenericRepository<T,ID> getRepo();
+
+    @Override
+    public T save(T t) throws Exception {
+        return getRepo().save(t);
+    }
+
+    @Override
+    public T update(T t, ID id) {
+        getRepo().findById(id).orElseThrow(()-> new ModelNotFoundException("ID NOT FOUND: "+id));
+        return getRepo().save(t);
+    }
+
+    @Override
+    public List<T> findAll() {
+        return getRepo().findAll();
+    }
+
+    @Override
+    public T findById(ID id) {
+        //return getRepo().findById(id).orElse(null);
+        return getRepo().findById(id).orElseThrow(()-> new ModelNotFoundException("ID NOT FOUND: "+id));
+    }
+
+    @Override
+    public void delete(ID id) {
+        getRepo().findById(id).orElseThrow(()-> new ModelNotFoundException("ID NOT FOUND: "+id));
+        getRepo().deleteById(id);
+    }
+
+    //protected abstract IGenericRepository getRepo();
+
+}
