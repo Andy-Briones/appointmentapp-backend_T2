@@ -1,5 +1,6 @@
 package com.health.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.health.model.category;
 import com.health.model.family;
 import com.health.model.laboratory;
@@ -26,6 +27,7 @@ public class ProductDTO {
 
     @NotNull(message = "La fecha de vencimiento es obligatoria")
     @Future(message = "La fecha de vencimiento debe ser una fecha futura")
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     private Date expired;
 
     @NotNull(message = "El nombre es obligatorio")
