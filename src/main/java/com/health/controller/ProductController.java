@@ -143,4 +143,6 @@ public class ProductController {
     private product convertToEntity(ProductDTO dto){
         return mapper.map(dto, product.class);
     }
+
+    //Funciona (copia de seguridad)
 }
